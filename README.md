@@ -4,7 +4,7 @@ This portfolio project analyzes revenue, gross profit, customer purchase frequen
 
 The included dataset covers January 2024 through December 2025, with 8,068 order lines across 5,493 orders. All results describe the synthetic store and use USD.
 
-![DA01 dashboard showing monthly sales, top products, regional margins, and customer revenue](output/dashboard.png)
+D:\E-coomerce\E-Commerce-Sales-Analytics\DA01\output\dashboard.png 
 
 ## Workflow
 
