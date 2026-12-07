@@ -1,11 +1,19 @@
 # DA01 · E-Commerce Sales Analytics
 
-**Business question**  
-Where does an online retailer generate revenue and gross profit, and which products, regions, and customer groups explain the difference?
+This portfolio project analyzes revenue, gross profit, customer purchase frequency, product performance, and regional sales for a simulated online retailer. It uses **SQLite** for analysis, **Python and Matplotlib** for validation and reporting, and **Power BI** for an optional interactive report built from the included queries and measures.
 
-The included synthetic store covers January 2024 through December 2025, with 8,068 order lines across 5,493 orders. All results below describe the simulated store. Figures are in USD.
+The included dataset covers January 2024 through December 2025, with 8,068 order lines across 5,493 orders. All results describe the synthetic store and use USD.
 
-![DA01 dashboard](output/dashboard.png)
+![DA01 dashboard showing monthly sales, top products, regional margins, and customer revenue](output/dashboard.png)
+
+## Workflow
+
+1. Load and validate the order lines in `data/sales.csv`.
+2. Calculate line-level revenue and gross profit in SQLite and aggregate the results with six SQL queries.
+3. Reconcile the SQL totals in Python and export the result tables and dashboard.
+4. Explore the results in the browser preview or assemble the Power BI report.
+
+[Download the interactive HTML preview](DA01-Interactive-Preview.html) and open it in your browser. The preview includes year, region, and category filters.
 
 ## Findings
 
@@ -20,14 +28,25 @@ A next analysis for a retailer would compare discount and gross profit for the s
 
 ## Run locally
 
-From the extracted `DA01` folder, using Python 3.10 or later:
+Open the repository folder in VS Code or a terminal. Use Python 3.10 or later.
 
-```bash
-python -m pip install -r requirements.txt
-python analyze.py
+**Windows PowerShell**
+
+```powershell
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe analyze.py
 ```
 
-The included CSV is ready to use. Run `python generate.py` to recreate the seeded dataset. That command overwrites `data/sales.csv`. The analysis executes the SQLite schema and named queries, reconciles totals independently in Python, and writes the dashboard plus six result CSVs to `output/`. See [Power BI setup](powerbi/README.md) for the interactive report model and page instructions.
+**macOS or Linux**
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python analyze.py
+```
+
+Open [the dashboard](output/dashboard.png) and [the KPI export](output/kpis.csv) after the run. The terminal should report that the SQL totals reconciled against the source data. The included CSV is ready to use. Run `python generate.py` to recreate the seeded dataset. That command overwrites `data/sales.csv`. The analysis executes the SQLite schema and named queries, reconciles totals independently in Python, and writes the dashboard plus six result CSVs to `output/`. See [Power BI setup](powerbi/README.md) for the interactive report model and page instructions.
 
 ## Data contract
 
@@ -57,4 +76,5 @@ Retain a copy of the demo CSV, map your dataset to the fields above, and replace
 | `sql/schema.sql` and `sql/analysis.sql` | SQLite schema, reusable metrics view, and six analyses |
 | `analyze.py` | CSV loader, SQL runner, independent reconciliation, and dashboard renderer |
 | `output/` | Dashboard image and exported SQL results |
+| `DA01-Interactive-Preview.html` | Standalone browser preview with year, region, and category filters |
 | `powerbi/` | Import query, calendar, measures, report theme, and page build guide |
