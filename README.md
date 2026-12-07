@@ -4,7 +4,7 @@ This portfolio project analyzes revenue, gross profit, customer purchase frequen
 
 The included dataset covers January 2024 through December 2025, with 8,068 order lines across 5,493 orders. All results describe the synthetic store and use USD.
 
-D:\E-coomerce\E-Commerce-Sales-Analytics\DA01\output\dashboard.png 
+![DA01 dashboard showing monthly sales, top products, regional margins, and customer revenue](DA01/output/dashboard.png)
 
 ## Workflow
 
@@ -46,7 +46,7 @@ python3 -m venv .venv
 .venv/bin/python analyze.py
 ```
 
-Open [the dashboard](output/dashboard.png) and [the KPI export](output/kpis.csv) after the run. The terminal should report that the SQL totals reconciled against the source data. The included CSV is ready to use. Run `python generate.py` to recreate the seeded dataset. That command overwrites `data/sales.csv`. The analysis executes the SQLite schema and named queries, reconciles totals independently in Python, and writes the dashboard plus six result CSVs to `output/`. See [Power BI setup](powerbi/README.md) for the interactive report model and page instructions.
+Open [the dashboard](DA01/output/dashboard.png) and [the KPI export](output/kpis.csv) after the run. The terminal should report that the SQL totals reconciled against the source data. The included CSV is ready to use. Run `python generate.py` to recreate the seeded dataset. That command overwrites `data/sales.csv`. The analysis executes the SQLite schema and named queries, reconciles totals independently in Python, and writes the dashboard plus six result CSVs to `output/`. See [Power BI setup](powerbi/README.md) for the interactive report model and page instructions.
 
 ## Data contract
 
