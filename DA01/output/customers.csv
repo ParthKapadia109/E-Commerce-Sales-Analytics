@@ -1,0 +1,3 @@
+segment,customers,orders,revenue_cents,profit_cents,revenue_per_customer_cents
+One-time,110,110,1281125,390555,11646.59090909091
+Repeat,1063,5383,62653510,19932170,58940.27281279398

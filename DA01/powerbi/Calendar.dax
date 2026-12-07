@@ -1,0 +1,10 @@
+// Add as a calculated table.
+Calendar =
+ADDCOLUMNS(
+    CALENDAR(
+        DATE(YEAR(MIN(Sales[order_date])), 1, 1),
+        DATE(YEAR(MAX(Sales[order_date])), 12, 31)
+    ),
+    "Year", YEAR([Date]),
+    "Month Start", DATE(YEAR([Date]), MONTH([Date]), 1)
+)

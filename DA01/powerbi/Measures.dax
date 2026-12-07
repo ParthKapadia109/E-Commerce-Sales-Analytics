@@ -1,0 +1,37 @@
+// Add each definition separately as a measure on Sales.
+Net Revenue = DIVIDE(SUM(Sales[revenue_cents]), 100)
+
+Gross Profit = DIVIDE(SUM(Sales[profit_cents]), 100)
+
+Gross Margin = DIVIDE([Gross Profit], [Net Revenue])
+
+Orders = DISTINCTCOUNT(Sales[order_id])
+
+Customers = DISTINCTCOUNT(Sales[customer_id])
+
+Units Sold = SUM(Sales[units])
+
+Average Order Value = DIVIDE([Net Revenue], [Orders])
+
+Repeat Customers =
+COUNTROWS(FILTER(VALUES(Sales[customer_id]), CALCULATE([Orders]) >= 2)) + 0
+
+Repeat Customer Rate = DIVIDE([Repeat Customers], [Customers])
+
+Repeat Customer Revenue =
+CALCULATE(
+    [Net Revenue],
+    FILTER(VALUES(Sales[customer_id]), CALCULATE([Orders]) >= 2)
+) + 0
+
+One-time Customer Revenue = [Net Revenue] - [Repeat Customer Revenue]
+
+One-time Customers = [Customers] - [Repeat Customers]
+
+Effective Discount Rate =
+1 - DIVIDE(SUM(Sales[revenue_cents]), SUM(Sales[list_value_cents]), 1)
+
+Revenue Prior Year =
+CALCULATE([Net Revenue], SAMEPERIODLASTYEAR('Calendar'[Date]))
+
+Revenue YoY % = DIVIDE([Net Revenue] - [Revenue Prior Year], [Revenue Prior Year])
