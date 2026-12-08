@@ -1,4 +1,4 @@
-# DA01 · E-Commerce Sales Analytics
+# E-Commerce Sales Analytics
 
 This portfolio project analyzes revenue, gross profit, customer purchase frequency, product performance, and regional sales for a simulated online retailer. It uses **SQLite** for analysis, **Python and Matplotlib** for validation and reporting, and **Power BI** for an optional interactive report built from the included queries and measures.
 
